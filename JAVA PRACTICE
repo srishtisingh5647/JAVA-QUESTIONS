@@ -1,0 +1,59 @@
+public class CombinedProgram {
+
+    // Method 1: Reverse a String
+    public static String reverseString(String original) {
+        String reversed = "";
+        for (int i = original.length() - 1; i >= 0; i--) {
+            reversed += original.charAt(i);
+        }
+        return reversed;
+    }
+
+    // Method 2: Check Prime Number
+    public static boolean isPrime(int number) {
+        if (number <= 1) {
+            return false;
+        }
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Method 3: Find Largest Element in Array
+    public static int findLargest(int[] numbers) {
+        int largest = numbers[0];
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] > largest) {
+                largest = numbers[i];
+            }
+        }
+        return largest;
+    }
+
+    public static void main(String[] args) {
+
+        // Question 1: Reverse String
+        String original = "Hello World";
+        System.out.println("Original String: " + original);
+        System.out.println("Reversed String: " + reverseString(original));
+
+        System.out.println("-----------------------");
+
+        // Question 2: Prime Check
+        int number = 29;
+        if (isPrime(number)) {
+            System.out.println(number + " is a Prime number.");
+        } else {
+            System.out.println(number + " is not a Prime number.");
+        }
+
+        System.out.println("-----------------------");
+
+        // Question 3: Largest in Array
+        int[] numbers = {12, 45, 7, 89, 23};
+        System.out.println("Largest number in the array: " + findLargest(numbers));
+    }
+}
